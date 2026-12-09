@@ -1,1 +1,9 @@
-$if(it.department)$\orgdiv{$it.department$}$endif$$if(it.name)$$if(it.department)$, $endif$\orgname{$it.name$}$endif$$if(it.address)$$if(it.name)$, $else$$if(it.department)$, $endif$$endif$\orgaddress{\street{$it.address$}$if(it.city)$, \city{$it.city$}$endif$$if(it.state)$, \state{$it.state$}$endif$$if(it.postal-code)$, \postcode{$it.postal-code$}$endif$$if(it.country)$, \country{$it.country$}$endif$}$endif$
+$if(it.department)$\orgdiv{$it.department$}$endif$%
+$if(it.name)$$if(it.department)$, $endif$\orgname{$it.name$}$endif$%
+\orgaddress{%
+$if(it.address)$$if(it.name)$, $elseif(it.department)$, $endif$\street{$it.address$}$endif$%
+$if(it.city)$$if(it.address)$, $elseif(it.name)$, $elseif(it.department)$, $endif$\city{$it.city$}$endif$%
+$if(it.region)$$if(it.city)$, $elseif(it.address)$, $elseif(it.name)$, $elseif(it.department)$, $endif$\state{$it.region$}$endif$%
+$if(it.postal-code)$$if(it.region)$, $elseif(it.city)$, $elseif(it.address)$, $elseif(it.name)$, $elseif(it.department)$, $endif$\postcode{$it.postal-code$}$endif$%
+$if(it.country)$$if(it.postal-code)$, $elseif(it.region)$, $elseif(it.city)$, $elseif(it.address)$, $elseif(it.name)$, $elseif(it.department)$, $endif$\country{$it.country$}$endif$%
+}
